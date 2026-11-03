@@ -24,8 +24,8 @@ export function Sidebar() {
   }, []);
 
   return (
-    <aside className="group/sidebar sticky top-0 z-40 hidden h-screen w-[84px] shrink-0 overflow-visible text-ivory lg:block">
-      <div className="flex h-screen w-[84x] flex-col overflow-hidden border-r border-white/10 bg-charcoal shadow-none transition-[width,box-shadow] duration-300 ease-out group-hover/sidebar:w-64 group-hover/sidebar:shadow-2xl group-focus-within/sidebar:w-64 group-focus-within/sidebar:shadow-2xl motion-reduce:transition-none">
+    <aside className="group/sidebar sticky top-0 z-40 block h-screen w-[84px] shrink-0 overflow-visible text-ivory">
+      <div className="flex h-screen w-[84px] flex-col overflow-hidden border-r border-white/10 bg-charcoal shadow-none transition-[width,box-shadow] duration-300 ease-out group-hover/sidebar:w-64 group-hover/sidebar:shadow-2xl group-focus-within/sidebar:w-64 group-focus-within/sidebar:shadow-2xl motion-reduce:transition-none">
         <div className="border-b border-white/10 px-2 py-5 transition-[padding] duration-300 group-hover/sidebar:px-4 group-focus-within/sidebar:px-4 motion-reduce:transition-none">
           <div className="flex items-center justify-center gap-0 group-hover/sidebar:justify-start group-hover/sidebar:gap-3 group-focus-within/sidebar:justify-start group-focus-within/sidebar:gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold/18 text-gold">

@@ -4,7 +4,7 @@ import { requireAdmin } from '@/lib/auth/requireAdmin';
 
 export async function GET() {
   try {
-    const actor = await requireAdmin(['super_admin', 'content_admin', 'viewer']);
+    const actor = await requireAdmin(['super_admin', 'content_admin', 'ai_admin', 'viewer']);
     return NextResponse.json({
       ...await fetchAiAdmin<Record<string, unknown>>(
         '/v1/admin/graph/legacy/preview',

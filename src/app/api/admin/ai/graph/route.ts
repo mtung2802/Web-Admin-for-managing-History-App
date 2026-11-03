@@ -4,7 +4,7 @@ import { requireAdmin } from '@/lib/auth/requireAdmin';
 
 export async function GET(request: NextRequest) {
   try {
-    await requireAdmin(['super_admin', 'content_admin', 'viewer']);
+    await requireAdmin(['super_admin', 'content_admin', 'ai_admin', 'viewer']);
     const mode = request.nextUrl.searchParams.get('mode') ?? 'summary';
     if (mode === 'search') {
       const query = new URLSearchParams({
@@ -13,6 +13,16 @@ export async function GET(request: NextRequest) {
         limit: request.nextUrl.searchParams.get('limit') ?? '40',
       });
       return NextResponse.json(await fetchAiAdmin(`/v1/admin/graph/search?${query}`));
+    }
+    if (mode === 'relationship-search') {
+      const query = new URLSearchParams({
+        query: request.nextUrl.searchParams.get('query') ?? '',
+        relationship_type: request.nextUrl.searchParams.get('relationshipType') ?? '',
+        limit: request.nextUrl.searchParams.get('limit') ?? '40',
+      });
+      return NextResponse.json(
+        await fetchAiAdmin(`/v1/admin/graph/relationships/search?${query}`),
+      );
     }
     return NextResponse.json(await fetchAiAdmin('/v1/admin/graph/summary'));
   } catch (error) {

@@ -15,7 +15,7 @@ function safeFilename(value: string) {
 
 export async function GET(request: NextRequest) {
   try {
-    await requireAdmin(['super_admin', 'content_admin', 'viewer']);
+    await requireAdmin(['super_admin', 'content_admin', 'ai_admin', 'viewer']);
     const componentType = request.nextUrl.searchParams.get('componentType') ?? '';
     const name = request.nextUrl.searchParams.get('name') ?? '';
     const includeEmbeddings = request.nextUrl.searchParams.get('includeEmbeddings') === 'true';
